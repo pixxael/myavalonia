@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AvaloniaApplication1.MainWindow"
+        Title="AvaloniaApplication1"
+        Icon="/Assets/icon.ico">
+    <Grid RowDefinitions="Auto,*">
+        
+        <!-- Панель навигации (по умолчанию скрыта) -->
+        <StackPanel Name="TopNavPanel" Grid.Row="0" Background="#333333" Orientation="Horizontal" Spacing="10" Margin="10" IsVisible="False">
+            <Button Name="ProductsBtn" Content="Товары" Click="ProductsBtn_OnClick" Background="#555555" Foreground="White" Padding="10,5"/>
+            <Button Name="OrdersBtn" Content="Заказы" Click="OrdersBtn_OnClick" Background="#555555" Foreground="White" Padding="10,5"/>
+            <Button Name="LogoutBtn" Content="Выход" Click="LogoutBtn_OnClick" Background="#D9534F" Foreground="White" Padding="10,5" Margin="50,0,0,0"/>
+        </StackPanel>
+        
+        <ContentControl Grid.Row="1" Name="MainContentControl" />
+    </Grid>
+</Window>

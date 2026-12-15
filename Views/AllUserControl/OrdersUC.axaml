@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AvaloniaApplication1.Views.AllUserControl"
+             x:Class="AvaloniaApplication1.Views.AllUserControl.OrdersUC"
+             x:DataType="vm:OrdersUC"
+             Loaded="Control_OnLoaded">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Row="0" Text="Список заказов" FontSize="20" FontWeight="Bold" Margin="10"/>
+
+        <ListBox Name="OrderListBox" Grid.Row="1" ItemsSource="{Binding OrdersList}" Margin="10">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="20" Margin="5">
+                        <TextBlock Text="{Binding OrderNumber, StringFormat='Заказ № {0}'}" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding OrderDate, StringFormat='Дата: {0:dd.MM.yyyy}'}"/>
+                        <TextBlock Text="{Binding Total, StringFormat='Сумма: {0} руб.'}" FontWeight="Bold" Foreground="Green"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10" Margin="10">
+            <Button Name="AddOrderButton" Content="Добавить" Click="AddOrderButton_OnClick" Width="100" Height="40"/>
+            <Button Name="EditOrderButton" Content="Изменить" Click="EditOrderButton_OnClick" Width="100" Height="40"/>
+            <Button Name="DeleteOrderButton" Content="Удалить" Click="DeleteOrderButton_OnClick" Width="100" Height="40"/>
+            <Button Content="Назад к товарам" Click="BackButton_OnClick" Width="150" Height="40"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

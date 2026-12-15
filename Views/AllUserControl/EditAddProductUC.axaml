@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AvaloniaApplication1.Views.AllUserControl"
+             x:Class="AvaloniaApplication1.Views.AllUserControl.EditAddProductUC"
+             x:DataType="vm:EditAddProductUC">
+    
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Vertical" Spacing="10">
+            
+            <Image Width="100" Height="100" Source="{Binding _product.ImagePath}"/>
+            
+            <StackPanel Orientation="Horizontal" Spacing="20">
+                <StackPanel Orientation="Vertical" Spacing="10">
+                    <TextBlock Text="Наименование:"/>
+                    <TextBlock Text="Цена:"/>
+                    <TextBlock Text="Поставщик:"/>
+                    <TextBlock Text="Производитель:"/>
+                    <TextBlock Text="Категория:"/>
+                    <TextBlock Text="Описание:"/>
+                </StackPanel>
+
+                <StackPanel Name="MainPanel" Orientation="Vertical" Spacing="10">
+                    <TextBox Name="NameTextBox" Text="{Binding _product.Name}" Width="200"/>
+                    <TextBox Name="PriceTextBox" Text="{Binding _product.Price}" Width="200"/>
+                    
+                    <!-- Производитель (DisplayMemberBinding выводит название) -->
+                    <ComboBox Name="ManufacturerComboBox" 
+                              DisplayMemberBinding="{Binding Name}" 
+                              ItemsSource="{Binding manufacturers}" 
+                              SelectedItem="{Binding _product.Manufacturer}" Width="200"/>
+                              
+                    <!-- Категория -->
+                    <ComboBox Name="CategoryComboBox" 
+                              DisplayMemberBinding="{Binding Name}" 
+                              ItemsSource="{Binding categories}" 
+                              SelectedItem="{Binding _product.Category}" Width="200"/>
+                              
+                    <TextBox Name="DescriptionTextBox" Text="{Binding _product.Description}" Width="200" Height="60" AcceptsReturn="True"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Button Name="OkButton" Content="Сохранить" Click="OkButton_OnClick" HorizontalAlignment="Center" Width="100"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

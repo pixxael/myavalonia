@@ -1,0 +1,76 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AvaloniaApplication1.Views.AllUserControl"
+             x:Class="AvaloniaApplication1.Views.AllUserControl.MainUC"
+             x:DataType="vm:MainUC"
+             Loaded="Control_OnLoaded">
+    
+    <UserControl.Styles>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="#0078D7"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style Selector="ListBoxItem">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        
+        <!-- Поиск -->
+        <TextBox Name="SearchTextBox" Grid.Row="0" Watermark="Поиск..." Margin="10" TextChanged="SearchTextBox_TextChanged"/>
+
+        <!-- Список товаров -->
+        <ListBox Name="ProductListBox" Grid.Row="1" ItemsSource="{Binding ProductList}" Margin="10">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <!-- Карточка товара -->
+                    <Border BorderBrush="Black" BorderThickness="2" Padding="5" Background="White" Margin="5">
+                        <Grid ColumnDefinitions="150, *, 120">
+                            
+                            <!-- 1. Левая часть: Фото -->
+                            <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1" Margin="5" Height="120" Width="140">
+                                <Grid>
+                                    <TextBlock Text="Фото" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Gray" IsVisible="{Binding ImagePath, Converter={x:Static ObjectConverters.IsNull}}"/>
+                                    <Image Source="{Binding ImagePath}" Stretch="Uniform" Margin="5"/>
+                                </Grid>
+                            </Border>
+
+                            <!-- 2. Центральная часть: Информация -->
+                            <StackPanel Grid.Column="1" Orientation="Vertical" Spacing="3" Margin="10,5">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <TextBlock Text="{Binding CategoryId, StringFormat='Категория {0}'}" FontWeight="Bold" FontSize="14"/>
+                                    <TextBlock Text="|" FontWeight="Bold" FontSize="14"/>
+                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="14"/>
+                                </StackPanel>
+                                
+                                <TextBlock Text="{Binding Description, StringFormat='Описание товара: {0}'}" TextWrapping="Wrap" FontSize="12"/>
+                                <TextBlock Text="{Binding ManufactureId, StringFormat='Производитель: {0}'}" FontSize="12"/>
+                                <TextBlock Text="{Binding SupplierId, StringFormat='Поставщик: {0}'}" FontSize="12"/>
+                                <TextBlock Text="{Binding Price, StringFormat='Цена: {0}'}" FontSize="12"/>
+                                <TextBlock Text="Единица измерения: шт." FontSize="12"/>
+                                <TextBlock Text="Количество на складе: 10" FontSize="12"/>
+                            </StackPanel>
+
+                            <!-- 3. Правая часть: Скидка -->
+                            <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1" Margin="5">
+                                <TextBlock Text="Действующая скидка" TextAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Margin="5" FontSize="12"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10" Margin="10" Background="White">
+            <Button Name="AddButton" Content="Добавить" Click="AddButton_OnClick" Width="100" Height="40"/>
+            <Button Name="EditButton" Content="Изменить" Click="EditButton_OnClick" Width="100" Height="40"/>
+            <Button Name="DeleteButton" Content="Удалить" Click="DeleteButton_OnClick" Width="100" Height="40"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
